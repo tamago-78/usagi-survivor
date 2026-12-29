@@ -928,14 +928,14 @@ function step(dt){T+=dt;S.t+=dt;const p=S.p,n0=isN();if((nT-=dt)<0)scan();L=ligh
   if(f.t!=='shade'){const q=N.find(e=>e.k==='trap'&&!e.s&&hyp(e.x-f.x,e.y-f.y)<(f.boss?46:28));if(q){q.s=1;q.u=(q.u??10)-1;f.hp-=60;f.hurt=.24;f.hit=1;fl(60,f.x,f.y-50);snd('hit');hits.push({x:q.x,y:q.y-14,t:0,a:0,s:1.2});if(q.u<=0)kill(q);if(f.hp<=0){slain(f);continue}}}
   if(f.st==='wind'){if(f.w<0){f.st='leap';f.w=.24;const u=f.boss||!f.am||R()<.4?[dx/d,dy/d]:f.am;f.vx=u[0]*430;f.vy=u[1]*430;f.b=0}continue}
   if(f.st==='leap'){mv(f,f.vx*dt,f.vy*dt);if(!f.b&&d<34*big){f.b=1;hitP(P,E.dm*(f.boss?1.5:1),E.n+'におそわれた');const bl=P===p&&on('belt');if(bl){const v=Math.round(12*pw(bl));f.hp-=v;f.hurt=.24;fl(v,f.x,f.y-50);wear(bl);if(f.hp<=0){slain(f);continue}}}if(f.w<0){f.st='run';f.w=f.boss?1:f.t==='statue'?1.5:.8}continue}
-  const ag=fx0||f.boss||f.hit||d<(f.t==='bee'?80:f.t==='boar'?isN()&&full()?420:135:210);
+  const ag=fx0||f.boss||f.hit||d<(f.t==='bee'?80:f.t==='boar'?135:210);
   const sc=!f.boss&&f.t!=='shade'&&scs.find(e=>hyp(e.x-f.x,e.y-f.y)<190),l=sc?[sc.x,sc.y]:E.fear&&!f.boss&&L.find(l=>l[3]&&hyp(l[0]-f.x,l[1]-f.y)<l[2]*.95&&(isN()||l[2]>1));
   if(l){const a=f.x-l[0],b=f.y-l[1],q=hyp(a,b)||1;mv(f,a/q*150*dt,b/q*150*dt);f.d=dx>0?1:-1;f.st='run';continue}
   if(!ag){if(!f.go||R()<dt*.3)f.go=R()<.4?null:[f.hx+(R()-.5)*260,f.hy+(R()-.5)*260];f.st='wait';if(f.go){const a=f.go[0]-f.x,b=f.go[1]-f.y,q=hyp(a,b);if(q<8)f.go=null;else{mv(f,a/q*34*dt,b/q*34*dt);f.d=a>0?1:-1;f.st='run'}}continue}
   f.d=dx>0?1:-1;
   if(E.fear&&!f.boss&&pL&&(dk||to)){f.st='run';const s=i%2?1:-1;let nx=-dy/d*s*46,ny=dx/d*s*46;if(d>300){nx+=dx/d*80;ny+=dy/d*80}mv(f,nx*dt,ny*dt)}
   else if(d<(f.boss?115:74)&&f.w<0){f.st='wind';f.w=f.boss?.55:f.t==='bee'?.2:f.t==='statue'?.5:.36;f.am=[dx/d,dy/d]}else if(d>48*big){f.st='run';mv(f,dx/d*E.sp*dt,dy/d*E.sp*dt)}}
-if(ph()>=DUSK&&S.dk!==day()){S.dk=day();toast(full()?'今夜は満月。明るいが、いのししがあばれる':'日が暮れる。明かりの用意を',4500)}if(!n0&&isN())toast(full()?'満月がのぼった':'夜になった。真っ暗な所ではかまれる',4500);if(S.nd!==day()){if(S.nd)toast(day()+'日目の朝'+(dw()===WS?'。冬が来た。火のそばで体温が戻る':dw()===0&&day()>1?'。春が来た':toWin()&&toWin()<4?`。冬まであと${toWin()}日`:''),4500);S.nd=day();save()}
+if(ph()>=DUSK&&S.dk!==day()){S.dk=day();toast(full()?'今夜は満月。いつもの夜より明るい':'日が暮れる。明かりの用意を',4500)}if(!n0&&isN())toast(full()?'満月がのぼった':'夜になった。真っ暗な所ではかまれる',4500);if(S.nd!==day()){if(S.nd)toast(day()+'日目の朝'+(dw()===WS?'。冬が来た。火のそばで体温が戻る':dw()===0&&day()>1?'。春が来た':toWin()&&toWin()<4?`。冬まであと${toWin()}日`:''),4500);S.nd=day();save()}
  if(S.fall&&(S.fall.t-=dt)<0)S.fall=null;
  while(S.q<GOALS.length-1&&GOALS[S.q].ok())S.q++;
  if(S.seek&&(S.seek==='bun'?S.bun.filter(b=>b.with).length:cnt(S.seek))>S.sc){S.seek=null;gT=0}
